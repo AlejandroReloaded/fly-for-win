@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+; Isla flotante reutilizable. Instánciala en mapa.tscn y personalízala por país
+; (color, decoración, spawns). La geometría usa CSG con colisión activada para
+; que el jugador pueda caminar encima.
+
+[sub_resource type="StandardMaterial3D" id="mat_top"]
+albedo_color = Color(0.36, 0.44, 0.26, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_rock"]
+albedo_color = Color(0.3, 0.25, 0.22, 1)
+
+[node name="Isla" type="Node3D"]
+
+[node name="Geometria" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Plataforma" type="CSGCylinder3D" parent="Geometria"]
+radius = 6.0
+height = 1.5
+sides = 16
+material = SubResource("mat_top")
+
+[node name="Roca1" type="CSGCylinder3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+radius = 4.5
+height = 2.0
+sides = 16
+material = SubResource("mat_rock")
+
+[node name="Roca2" type="CSGCylinder3D" parent="Geometria"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.2, 0)
+radius = 2.5
+height = 2.5
+sides = 12
+material = SubResource("mat_rock")
+
+[node name="SpawnJugador" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
