@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://cerro.gd" id="1_cerro"]
+
+[node name="Cerro" type="StaticBody3D"]
+script = ExtResource("1_cerro")
+
+[node name="Malla" type="MeshInstance3D" parent="."]
+
+[node name="Colision" type="CollisionShape3D" parent="."]
